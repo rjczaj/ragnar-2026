@@ -590,7 +590,7 @@ export default function RagnarTracker() {
                   style={{ width: '56px', border: `1px solid ${T.borderMd}`, borderRadius: T.rMd, background: T.bg, fontFamily: T.mono, fontSize: '12px', padding: '4px 5px', color: T.text, outline: 'none' }}
                 />
                 <select value={leg.diff} onChange={e => setLegs(legs.map(x => x.n === leg.n ? { ...x, diff: e.target.value } : x))}
-                  style={{ background: ds.bg, border: `1px solid ${ds.border}`, color: ds.fg, fontFamily: T.mono, fontSize: '10px', padding: '4px 5px', borderRadius: T.rMd, outline: 'none', width: '96px' }}>
+                  style={{ background: ds.bg, border: `1px solid ${ds.border}`, color: ds.fg, fontFamily: T.mono, fontSize: '10px', padding: '4px 5px', borderRadius: T.rMd, outline: 'none', width: '96px', appearance: 'none', WebkitAppearance: 'none', cursor: 'pointer' }}>
                   {['Easy', 'Moderate', 'Hard', 'Very Hard'].map(d => <option key={d}>{d}</option>)}
                 </select>
                 <div>
@@ -617,7 +617,7 @@ export default function RagnarTracker() {
     const nextLeg = calc.enriched.find(l => l.actualDur == null);
     const { hasAnyActual } = calc;
     const hdr = { fontFamily: T.mono, fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: T.hint };
-    const cols = '38px 1fr 96px 96px 90px';
+    const cols = '38px 1fr 96px 96px 110px';
     return (
       <div>
         {nextLeg && (
@@ -630,7 +630,7 @@ export default function RagnarTracker() {
           </div>
         )}
         <Card style={{ padding: 0, overflowX: 'auto' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: cols, padding: '10px 16px', borderBottom: `1px solid ${T.border}`, gap: '8px', minWidth: '520px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: cols, padding: '10px 16px', borderBottom: `1px solid ${T.border}`, gap: '8px', minWidth: '540px' }}>
             <div style={hdr}></div>
             {['Runner', 'Start', 'Est. time', 'Actual'].map(h => <div key={h} style={hdr}>{h}</div>)}
           </div>
@@ -643,7 +643,7 @@ export default function RagnarTracker() {
             const startColor  = startStatus === 'actual' ? T.actual : startStatus === 'projected' ? T.proj : T.sub;
             const startLabel  = startStatus === 'actual' ? 'actual' : startStatus === 'projected' ? 'projected' : 'estimated';
             return (
-              <div key={leg.n} style={{ display: 'grid', gridTemplateColumns: cols, padding: '9px 16px', borderBottom: i < calc.enriched.length - 1 ? `1px solid ${T.border}` : undefined, alignItems: 'center', gap: '8px', minWidth: '520px', opacity: isComplete ? 0.48 : 1, background: isNext ? T.surf : 'transparent' }}>
+              <div key={leg.n} style={{ display: 'grid', gridTemplateColumns: cols, padding: '9px 16px', borderBottom: i < calc.enriched.length - 1 ? `1px solid ${T.border}` : undefined, alignItems: 'center', gap: '8px', minWidth: '540px', opacity: isComplete ? 0.48 : 1, background: isNext ? T.surf : 'transparent' }}>
                 <div style={{ fontFamily: T.mono, fontSize: '13px', fontWeight: 500, color: isComplete ? T.actual : isNext ? T.proj : T.sub }}>
                   {isComplete ? '✓' : leg.n}
                 </div>
@@ -944,7 +944,7 @@ function ActualInput({ current, onChange }) {
         background: current != null ? T.actualBg : T.input,
         color: current != null ? T.actual : T.text,
         fontFamily: T.mono, fontSize: '12px', padding: '5px 8px',
-        borderRadius: T.rMd, outline: 'none', width: '86px', textAlign: 'center',
+        borderRadius: T.rMd, outline: 'none', width: '86px', textAlign: 'center', marginRight: '8px',
       }}
     />
   );
